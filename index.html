@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Mock Test - NTA Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Test Selection Screen -->
+        <div id="testSelection" class="screen active">
+            <div class="header">
+                <h1>CUET Mock Test Interface</h1>
+                <p>National Testing Agency Pattern</p>
+            </div>
+            
+            <div class="subject-selection">
+                <h2>Select Subjects for Mock Test</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card" data-subject="math">
+                        <div class="subject-icon">∫</div>
+                        <h3>Mathematics</h3>
+                        <p>20 PYQs</p>
+                        <div class="checkbox">
+                            <input type="checkbox" id="math" name="subjects" value="math">
+                            <label for="math"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="physics">
+                        <div class="subject-icon">⚛</div>
+                        <h3>Physics</h3>
+                        <p>20 PYQs</p>
+                        <div class="checkbox">
+                            <input type="checkbox" id="physics" name="subjects" value="physics">
+                            <label for="physics"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="chemistry">
+                        <div class="subject-icon">⚗</div>
+                        <h3>Chemistry</h3>
+                        <p>20 PYQs</p>
+                        <div class="checkbox">
+                            <input type="checkbox" id="chemistry" name="subjects" value="chemistry">
+                            <label for="chemistry"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="biology">
+                        <div class="subject-icon">🧬</div>
+                        <h3>Biology</h3>
+                        <p>20 PYQs</p>
+                        <div class="checkbox">
+                            <input type="checkbox" id="biology" name="subjects" value="biology">
+                            <label for="biology"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="gta">
+                        <div class="subject-icon">🧠</div>
+                        <h3>General Test</h3>
+                        <p>20 PYQs</p>
+                        <div class="checkbox">
+                            <input type="checkbox" id="gta" name="subjects" value="gta">
+                            <label for="gta"></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="test-info">
+                    <h3>Test Duration:</h3>
+                    <p id="durationInfo">Select subjects to see duration</p>
+                    <p>45 minutes per subject</p>
+                </div>
+                
+                <button id="startTest" class="btn-primary">Start Mock Test</button>
+            </div>
+        </div>
+
+        <!-- Test Interface Screen -->
+        <div id="testInterface" class="screen">
+            <div class="test-header">
+                <div class="test-info-bar">
+                    <div class="test-subject">
+                        <span id="currentSubject">Mathematics</span>
+                        <span class="question-count">Question <span id="currentQ">1</span>/20</span>
+                    </div>
+                    <div class="timer">
+                        <span>⏱</span>
+                        <span id="timer">45:00</span>
+                    </div>
+                    <div class="test-controls">
+                        <button id="submitTest" class="btn-danger">Submit</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-body">
+                <div class="question-section">
+                    <div class="question-card">
+                        <div class="question-text" id="questionText">
+                            Loading question...
+                        </div>
+                        <div class="options-container" id="optionsContainer">
+                            <!-- Options will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation-section">
+                    <div class="question-palette">
+                        <h4>Question Palette</h4>
+                        <div class="palette-grid" id="questionPalette">
+                            <!-- Question numbers will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button id="prevBtn" class="btn-secondary">Previous</button>
+                        <button id="nextBtn" class="btn-primary">Next</button>
+                        <button id="markReview" class="btn-warning">Mark for Review</button>
+                        <button id="clearResponse" class="btn-secondary">Clear Response</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-header">
+                <h1>Test Results</h1>
+                <p>Your Performance Summary</p>
+            </div>
+            
+            <div class="results-summary">
+                <div class="score-card">
+                    <h2>Overall Score</h2>
+                    <div class="score-display">
+                        <span id="totalScore">0</span>
+                        <span>/</span>
+                        <span id="totalMarks">0</span>
+                    </div>
+                    <p id="percentage">0%</p>
+                </div>
+                
+                <div class="subject-wise-results" id="subjectResults">
+                    <!-- Subject wise results will be loaded here -->
+                </div>
+                
+                <div class="detailed-results">
+                    <h3>Question-wise Analysis</h3>
+                    <div class="answers-table" id="answersTable">
+                        <!-- Answers table will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="result-actions">
+                    <button id="viewSolutions" class="btn-primary">View Solutions</button>
+                    <button id="downloadPDF" class="btn-success">Download PDF</button>
+                    <button id="newTest" class="btn-secondary">Take New Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solutions Screen -->
+        <div id="solutionsScreen" class="screen">
+            <div class="solutions-header">
+                <h1>Solutions</h1>
+                <button id="backToResults" class="btn-secondary">← Back to Results</button>
+            </div>
+            
+            <div class="solutions-container" id="solutionsContainer">
+                <!-- Solutions will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
